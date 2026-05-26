@@ -1,0 +1,18 @@
+{
+  "name": "cloudops-monitor",
+  "version": "1.0.0",
+  "description": "Static cloud operations dashboard with a mock backend layer.",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "node tests/mockApi.test.js"
+  },
+  "keywords": [
+    "cloud",
+    "operations",
+    "monitoring",
+    "javascript",
+    "portfolio"
+  ],
+  "author": "Brianna Brockington",
+  "license": "MIT"
+}

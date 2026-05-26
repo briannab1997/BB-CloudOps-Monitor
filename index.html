@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CloudOps Monitor is a static cloud operations dashboard with a mock backend layer for service health, incidents, deployments, and alerts." />
+  <title>CloudOps Monitor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">CO</div>
+        <div>
+          <h1>CloudOps</h1>
+          <p>Service reliability monitor</p>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Dashboard sections">
+        <button class="nav-item active" data-view="overview">Overview</button>
+        <button class="nav-item" data-view="incidents">Incidents</button>
+        <button class="nav-item" data-view="deployments">Deployments</button>
+        <button class="nav-item" data-view="api">Mock API</button>
+      </nav>
+
+      <div class="environment-panel">
+        <p class="panel-label">Environment</p>
+        <div class="env-switcher" role="group" aria-label="Environment">
+          <button class="env-btn active" data-env="Production">Prod</button>
+          <button class="env-btn" data-env="Staging">Stage</button>
+          <button class="env-btn" data-env="Development">Dev</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Cloud operations dashboard</p>
+          <h2 id="page-title">Overview</h2>
+        </div>
+        <div class="topbar-actions">
+          <button class="ghost-btn" id="btn-reset">Reset Demo</button>
+          <button class="primary-btn" id="btn-create-incident">Create Incident</button>
+        </div>
+      </header>
+
+      <section class="ops-strip" aria-label="Current operations signals">
+        <div>
+          <span class="pulse-dot"></span>
+          <strong>Mock API</strong>
+          <span>responding in 142ms</span>
+        </div>
+        <div>
+          <strong>Region</strong>
+          <span>us-east-1 primary</span>
+        </div>
+        <div>
+          <strong>Last Check</strong>
+          <span>less than 1 minute ago</span>
+        </div>
+      </section>
+
+      <section class="view active" id="view-overview">
+        <div class="metrics-grid" id="metrics-grid"></div>
+
+        <section class="panel">
+          <div class="panel-header split">
+            <div>
+              <p class="panel-label">Service Health</p>
+              <h3>Production Services</h3>
+            </div>
+            <span class="live-pill">Mock backend online</span>
+          </div>
+          <div id="service-grid" class="service-grid"></div>
+        </section>
+
+        <div class="content-grid">
+          <section class="panel">
+            <div class="panel-header">
+              <p class="panel-label">Reliability Trend</p>
+              <h3>24-Hour Uptime</h3>
+            </div>
+            <div class="chart" id="uptime-chart" aria-label="Uptime chart"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <p class="panel-label">Alert Rules</p>
+              <h3>Active Thresholds</h3>
+            </div>
+            <div id="alert-list" class="alert-list"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="view-incidents">
+        <section class="panel">
+          <div class="panel-header split">
+            <div>
+              <p class="panel-label">Incident Response</p>
+              <h3>Incident Queue</h3>
+            </div>
+            <div class="filters">
+              <input type="search" id="incident-search" placeholder="Search service or incident" />
+              <select id="incident-filter">
+                <option value="All">All Statuses</option>
+                <option value="Investigating">Investigating</option>
+                <option value="Monitoring">Monitoring</option>
+                <option value="Resolved">Resolved</option>
+              </select>
+            </div>
+          </div>
+          <div id="incident-list" class="incident-list"></div>
+        </section>
+      </section>
+
+      <section class="view" id="view-deployments">
+        <section class="panel">
+          <div class="panel-header">
+            <p class="panel-label">Release Activity</p>
+            <h3>Deployment History</h3>
+          </div>
+          <div id="deployment-list" class="deployment-list"></div>
+        </section>
+      </section>
+
+      <section class="view" id="view-api">
+        <section class="panel">
+          <div class="panel-header split">
+            <div>
+              <p class="panel-label">Mock Backend</p>
+              <h3>API Response Viewer</h3>
+            </div>
+            <select id="api-select">
+              <option value="services">GET /api/services</option>
+              <option value="incidents">GET /api/incidents</option>
+              <option value="deployments">GET /api/deployments</option>
+              <option value="alerts">GET /api/alerts</option>
+              <option value="summary">GET /api/summary</option>
+            </select>
+          </div>
+          <pre id="api-output" class="api-output"></pre>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="incident-dialog" class="dialog">
+    <form method="dialog" id="incident-form">
+      <div class="dialog-header">
+        <div>
+          <p class="panel-label">New Incident</p>
+          <h3>Log Service Incident</h3>
+        </div>
+        <button class="icon-btn" value="cancel" aria-label="Close dialog">x</button>
+      </div>
+      <label>
+        Service
+        <select id="incident-service" required></select>
+      </label>
+      <label>
+        Severity
+        <select id="incident-severity" required>
+          <option value="SEV-1">SEV-1</option>
+          <option value="SEV-2">SEV-2</option>
+          <option value="SEV-3">SEV-3</option>
+        </select>
+      </label>
+      <label>
+        Summary
+        <textarea id="incident-summary" rows="4" maxlength="180" required placeholder="Example: Elevated checkout latency impacting order confirmation."></textarea>
+      </label>
+      <div class="dialog-actions">
+        <button class="ghost-btn" value="cancel">Cancel</button>
+        <button class="primary-btn" value="default">Create Incident</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/store.js"></script>
+  <script src="js/mockApi.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
